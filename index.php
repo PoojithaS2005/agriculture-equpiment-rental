@@ -346,7 +346,7 @@ border: 1px solid rgba(255, 255, 255, 0.3);
 
     <div class="hero-container">
         <!-- BACKGROUND IMAGE -->
-        <img src="images\tractor3.jpg" class="hero-bg-img" alt="Green Farm Field">
+        <img src="images\index-background.jpeg" class="hero-bg-img" alt="Green Farm Field">
         <div class="hero-overlay"></div>
         
         <!-- LOGO BADGE TOP LEFT -->

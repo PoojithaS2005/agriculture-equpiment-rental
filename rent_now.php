@@ -438,12 +438,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-bottom: 1px solid #dee2e6;
             position: fixed;
             top: 0;
-            left: 0;
+            left: 250px;
             right: 0;
             z-index: 1030;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             padding: 0 25px;
         }
 
@@ -465,7 +465,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .main-content {
-            margin-left: 260px;
+            margin-left: 250px;
             margin-top: 70px;
             padding: 30px;
         }
@@ -629,6 +629,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         @media (max-width: 768px) {
             .main-content { padding:16px !important; }
             .content-card, .card-custom { border-radius:16px !important; }
+        }
+
+        /* Keep Rent Now aligned with the shared 250px renter sidebar.
+           Sidebar owns the brand logo; navbar contains language/profile only. */
+        .top-navbar {
+            left: 250px !important;
+            justify-content: flex-end !important;
+        }
+        .top-navbar > .brand-logo {
+            display: none !important;
+        }
+        .main-content {
+            margin-left: 250px !important;
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar {
+                left: 0 !important;
+                padding: 0 15px !important;
+            }
+            .main-content {
+                margin-left: 0 !important;
+                padding: 16px !important;
+            }
         }
 
     </style>
