@@ -101,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_SERVER['HTTP_REFERER'])) {
     $allowed_return_pages = [
         'lender_my_bookings.php',
         'rental_request.php',
-        'lender_rental_history.php',
+        'rental_history.php',
         'active_rentals.php'
     ];
     $is_allowed_return_page = $is_php_page
@@ -2782,7 +2782,12 @@ hr,.border-top,.border-bottom{border-color:var(--bluefield-line)!important;}
                         <?php
                         $overdue_amount = (float)($booking['late_charge'] ?? 0);
                         $penalty_is_collected = (int)($booking['late_charge_collected'] ?? 0) === 1;
-                        $show_overdue_panel = $overdue_amount > 0;
+                        // Keep the panel until both penalty collection and return completion.
+                        // late_charge remains stored as a historical record in the database.
+                        $show_overdue_panel = (
+                            $overdue_amount > 0
+                            && !($penalty_is_collected && $status === 'Completed' && $return_confirmed)
+                        );
                         $can_collect_penalty = in_array($status, ['Returned', 'Completed'], true)
                             && $return_confirmed
                             && $overdue_amount > 0;

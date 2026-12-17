@@ -1323,8 +1323,14 @@ $status_labels = [
                 <?php
                 $renter_overdue_amount = (float)($booking['late_charge'] ?? 0);
                 $renter_penalty_collected = (int)($booking['late_charge_collected'] ?? 0) === 1;
+                // Preserve the assessed amount in the database, but hide this panel
+                // once collection is recorded and the renter has completed the return.
+                $show_renter_overdue_panel = (
+                    $renter_overdue_amount > 0
+                    && !($renter_penalty_collected && $status === 'Completed' && $return_is_confirmed)
+                );
                 ?>
-                <?php if ($renter_overdue_amount > 0): ?>
+                <?php if ($show_renter_overdue_panel): ?>
                     <div class="alert <?php echo $renter_penalty_collected ? 'alert-success' : 'alert-warning'; ?> mt-3 mb-2" style="font-size:13px; border-radius:10px;">
                         <div class="fw-bold mb-2">
                             <i class="fa-solid fa-money-bill-wave me-1"></i>
